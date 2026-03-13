@@ -1,0 +1,54 @@
+using System;
+using System.Linq;
+
+public class SortAlgorithms
+{
+    public static void BubbleSort(int[] arr)
+    {
+        int n = arr.Length;
+        for (int i = 0; i < n - 1; i++)
+        {
+            for (int j = 0; j < n - 1 - i; j++)
+            {
+                if (arr[j] > arr[j + 1])
+                {
+                    int temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+                }
+            }
+        }
+    }
+
+    public static void SelectionSort(int[] arr)
+    {
+        int n = arr.Length;
+        for (int i = 0; i < n; i++)
+        {
+            int minIdx = i;
+            for (int j = i + 1; j < n; j++)
+            {
+                if (arr[j] < arr[minIdx])
+                {
+                    minIdx = j;
+                }
+            }
+            int temp = arr[i];
+            arr[i] = arr[minIdx];
+            arr[minIdx] = temp;
+        }
+    }
+
+    public static void Main(string[] args)
+    {
+        int[] testList1 = { 64, 25, 12, 22, 11 };
+        Console.WriteLine($"Исходный массив для пузырька: {string.Join(", ", testList1)}");
+        BubbleSort(testList1);
+        Console.WriteLine($"После пузырька: {string.Join(", ", testList1)}\n");
+
+        int[] testList2 = { 64, 25, 12, 22, 11 };
+        Console.WriteLine($"Исходный массив для выбора: {string.Join(", ", testList2)}");
+        SelectionSort(testList2);
+        Console.WriteLine($"После выбора: {string.Join(", ", testList2)}");
+    }
+}
